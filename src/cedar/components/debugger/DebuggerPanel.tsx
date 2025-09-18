@@ -80,7 +80,9 @@ export const DebuggerPanel: React.FC<DebuggerPanelProps> = ({
 	// Resize handlers
 	const handleMouseMove = useCallback(
 		(e: MouseEvent) => {
-			if (!isResizing) return;
+			if (!isResizing) {
+     return;
+   }
 
 			let newWidth = panelWidth;
 			let newHeight = panelHeight;
@@ -141,23 +143,24 @@ export const DebuggerPanel: React.FC<DebuggerPanelProps> = ({
 	}, []);
 
 	useEffect(() => {
-		if (isResizing) {
-			if (typeof document !== 'undefined') {
-				document.addEventListener('mousemove', handleMouseMove);
-				document.addEventListener('mouseup', handleMouseUp);
-				document.body.style.userSelect = 'none';
-				document.body.style.webkitUserSelect = 'none';
-
-				if (isResizing === 'width') document.body.style.cursor = 'col-resize';
-				if (isResizing === 'height') document.body.style.cursor = 'row-resize';
-				if (
-					isResizing === 'both' ||
-					isResizing === 'bottom-left' ||
-					isResizing === 'bottom-right'
-				)
-					document.body.style.cursor = 'nwse-resize';
-			}
-		}
+		if (isResizing && typeof document !== 'undefined') {
+        document.addEventListener('mousemove', handleMouseMove);
+  				document.addEventListener('mouseup', handleMouseUp);
+  				document.body.style.userSelect = 'none';
+  				document.body.style.webkitUserSelect = 'none';
+  
+  				if (isResizing === 'width') {
+        document.body.style.cursor = 'col-resize';
+      }
+  				if (isResizing === 'height') {
+        document.body.style.cursor = 'row-resize';
+      }
+  				if (isResizing === 'both' ||
+        					isResizing === 'bottom-left' ||
+        					isResizing === 'bottom-right') {
+        document.body.style.cursor = 'nwse-resize';
+      }
+  }
 		return () => {
 			if (typeof document !== 'undefined') {
 				document.removeEventListener('mousemove', handleMouseMove);
@@ -336,7 +339,8 @@ export const DebuggerPanel: React.FC<DebuggerPanelProps> = ({
 								</button>
 								<button
 									onClick={() => setIsExpanded(false)}
-									className='p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors'>
+									className='p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors'
+									title='Close debugger panel'>
 									<X className='w-3 h-3' />
 								</button>
 							</div>

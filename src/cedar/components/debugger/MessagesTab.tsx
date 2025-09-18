@@ -72,7 +72,9 @@ export const MessagesTab: React.FC<MessagesTabProps> = ({
 
 	const formatTimestamp = (msg: Message) => {
 		const timestamp = msg.timestamp || msg.createdAt;
-		if (!timestamp) return null;
+		if (!timestamp) {
+    return null;
+  }
 		return new Date(timestamp).toLocaleTimeString('en-US', {
 			hour12: false,
 			hour: '2-digit',
@@ -93,7 +95,8 @@ export const MessagesTab: React.FC<MessagesTabProps> = ({
 								e.target.value === 'all' ? null : e.target.value
 							)
 						}
-						className='text-xs px-1.5 py-0.5 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800'>
+						className='text-xs px-1.5 py-0.5 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800'
+						title='Select thread'>
 						<option value='all'>All Threads ({messages.length})</option>
 						{Array.from(threads.entries()).map(([threadId, msgs]) => (
 							<option key={threadId} value={threadId}>

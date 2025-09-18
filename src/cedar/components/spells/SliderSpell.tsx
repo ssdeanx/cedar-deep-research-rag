@@ -200,6 +200,7 @@ const CustomSlider: React.FC<{
 					value={value}
 					className='relative w-full h-full opacity-0 cursor-pointer'
 					readOnly
+					aria-label="Slider value"
 				/>
 			</div>
 			{/* Label below the slider */}

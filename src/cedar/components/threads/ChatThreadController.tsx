@@ -157,6 +157,9 @@ export const ChatThreadController: React.FC<ChatThreadControllerProps> = ({
                           className="bg-transparent border-b border-blue-500 outline-none flex-1 min-w-0"
                           autoFocus
                           onClick={(e) => e.stopPropagation()}
+                          title="Edit thread name"
+                          placeholder="Thread name"
+                          aria-label="Edit thread name"
                         />
                       ) : (
                         <div className="truncate font-medium">
